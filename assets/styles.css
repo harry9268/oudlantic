@@ -70,7 +70,8 @@ em{font-style:italic;color:var(--gold-d)}
 
 .brands{background:var(--sand);border-bottom:1px solid var(--line)}
 .brands-in{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2.4rem;padding:1.15rem 0}
-.brands span{font-family:var(--serif);font-size:1.15rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#5b5346}
+.brands span,.brands a{font-family:var(--serif);font-size:1.15rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#5b5346;text-decoration:none}
+.brands a:hover{color:var(--gold-d)}
 
 /* secciones */
 .sec{padding:4.5rem 0}.pt0{padding-top:0}
@@ -215,7 +216,7 @@ mark.pend{background:#FFE9A8;padding:0 .25em;border-radius:4px}
 
 /* pie */
 .site-footer{background:var(--navy);color:var(--gold-l);padding:4rem 0 1.5rem;margin-top:0;font-size:.9rem}
-.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:2rem}
 .foot-brand{display:flex;gap:1rem}
 .foot .wm{font-family:var(--serif);font-size:1.5rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
 .foot p{margin:.4rem 0 0;max-width:26em}
@@ -280,5 +281,40 @@ mark.pend{background:#FFE9A8;padding:0 .25em;border-radius:4px}
   .foot{grid-template-columns:1fr}
   .topbar{font-size:.68rem}
   .buy{flex-wrap:wrap}
-  .brands-in{gap:.4rem 1.2rem}.brands span{font-size:.92rem}
+  .brands-in{gap:.4rem 1.2rem}.brands span,.brands a{font-size:.92rem}
 }
+
+/* --- bloques SEO (dic-2026) --- */
+.canarias{background:var(--navy2);color:var(--gold-l);padding:3.2rem 0}
+.canarias-in{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+.canarias h2{color:#fff}.canarias .eyebrow{color:var(--gold)}.canarias p{margin:0 0 1rem;color:rgba(233,213,164,.9)}
+.canarias .link{color:var(--gold)}
+.canarias ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.canarias li{border:1px solid rgba(233,213,164,.22);border-radius:var(--r);padding:1.1rem 1.2rem}
+.canarias li b{display:block;font-family:var(--serif);font-size:2rem;color:var(--gold);line-height:1.1}
+.canarias li span{font-size:.85rem}
+.intro{max-width:52em;margin:.2rem 0 .8rem}
+.chips.static{margin-top:1rem}.chips.static .chip{text-decoration:none}
+.crumbs a{text-decoration:none;color:var(--muted)}.crumbs a:hover{color:var(--gold-d)}
+.prod-info .brand a{text-decoration:none}
+.prod-desc{margin-top:2rem;border-top:1px solid var(--line);padding-top:1.4rem}
+.prod-desc h2{font-size:1.6rem}.prod-desc p{color:#4a443a;margin:0 0 .8rem}
+.marcas{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.marca{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.25s}
+.marca:hover{box-shadow:var(--sh);transform:translateY(-2px)}
+.marca img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.marca b{display:block;font-family:var(--serif);font-size:1.5rem;padding:.8rem 1rem 0}.marca span{display:block;padding:0 1rem 1rem;color:var(--muted);font-size:.85rem}
+.otras{margin-top:2rem}.otras a{color:var(--gold-d)}
+.islas{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-bottom:3rem}
+.isla{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.2rem 1.3rem}
+.isla h2{font-size:1.35rem}.isla b{color:var(--ok);font-size:.9rem}.isla p{margin:.3rem 0 0;color:var(--muted);font-size:.9rem}
+.compara{margin-bottom:3rem;overflow-x:auto}
+.compara table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.compara th,.compara td{padding:.9rem 1rem;text-align:left;border-bottom:1px solid var(--line);font-size:.93rem}
+.compara th{background:var(--sand);font-weight:600}.compara td:last-child{color:var(--ok);font-weight:600}
+.faq-full{max-width:820px}
+.guia h2{font-size:1.9rem;margin-top:2.2rem}.guia li{margin-bottom:.45rem}.guia a{color:var(--gold-d)}.guia .btn{color:var(--navy)}
+@media (max-width:1020px){.marcas{grid-template-columns:repeat(3,1fr)}.foot{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.canarias-in{grid-template-columns:1fr;gap:1.8rem}}
+@media (max-width:620px){.marcas{grid-template-columns:1fr 1fr;gap:14px}.canarias ul{gap:10px}.canarias li b{font-size:1.6rem}}
+.small-note{font-size:.85rem;margin:0}.small-note a{color:var(--gold-d)}

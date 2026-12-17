@@ -107,7 +107,7 @@
       $('#cart-empty').hidden = it.length > 0; $('#checkout').hidden = !it.length;
       if (!it.length) return;
       lines.innerHTML = it.map(i => `<div class="line"><img src="${B}/img/p/${i.id}-480.webp" alt="">
-        <div><b>${i.n}</b><small>${i.m} · ${i.ml} ml · ${fmt(i.p)}</small>
+        <div><b>${i.n}</b><small>${i.m}${i.ml ? ' · ' + i.ml : ''} · ${fmt(i.p)}</small>
           <div style="display:flex;align-items:center"><div class="qty"><button data-l="${i.id}" data-d="-1" aria-label="Menos">−</button><input value="${i.q}" readonly aria-label="Cantidad"><button data-l="${i.id}" data-d="1" aria-label="Más">+</button></div>
           <button class="rm" data-rm="${i.id}">Quitar</button></div></div>
         <div class="line-price">${fmt(r2(i.p * i.q))}</div></div>`).join('');
@@ -130,23 +130,13 @@
 
     // datos del cliente (se recuerdan en este navegador)
     const FK = 'oud_cliente';
-    try { const d = JSON.parse(localStorage.getItem(FK)) || {}; for (const k in d) if (form.elements[k] && k !== 'acepto') form.elements[k].value = d[k]; } catch {}
+    try { const d = JSON.parse(localStorage.getItem(FK)) || {}; for (const k in d) if (form.elements[k] && k !== 'acepto' && k !== 'isla') form.elements[k].value = d[k]; } catch {}
     const datos = () => Object.fromEntries([...new FormData(form)].filter(([k]) => k !== 'acepto'));
     form.addEventListener('input', e => { e.target.classList.remove('bad'); localStorage.setItem(FK, JSON.stringify(datos())); check(false); });
     form.addEventListener('change', e => {
-      // la isla elegida decide el tipo de envío (Tenerife / otras islas)
-      if (e.target.name === 'isla' && e.target.value && envio().id !== 'laguna') {
-        const want = e.target.value === 'Tenerife' ? 'tenerife' : 'islas';
-        const r = $(`input[name=envio][value=${want}]`); if (r && !r.checked) { r.checked = true; render(); }
-      }
       check(false);
     });
-    $$('input[name=envio]').forEach(r => r.addEventListener('change', () => {
-      const isla = form.elements.isla;
-      if (r.value === 'tenerife' && isla.value && isla.value !== 'Tenerife') isla.value = '';
-      if (r.value === 'islas' && isla.value === 'Tenerife') isla.value = '';
-      check(false);
-    }));
+    $$('input[name=envio]').forEach(r => r.addEventListener('change', () => check(false)));
     function check(show) {
       let ok = true, first = null;
       $$('[required]', form).forEach(i => {
@@ -156,7 +146,7 @@
       });
       if (show) {
         err.hidden = ok;
-        err.textContent = ok ? '' : (first?.name === 'cp' ? 'El código postal debe ser de Canarias (35xxx o 38xxx).'
+        err.textContent = ok ? '' : (first?.name === 'cp' ? 'De momento solo enviamos dentro de Tenerife (código postal 380xx–386xx).'
           : first?.name === 'acepto' ? 'Acepta las condiciones de venta para continuar.' : 'Revisa los campos marcados en rojo.');
         if (first) first.focus();
       }
@@ -165,7 +155,7 @@
     }
     const resumenTxt = () => {
       const t = totals(), d = datos();
-      return 'Hola Oudlantic, quiero hacer este pedido:\n' + items().map(i => `• ${i.q} × ${i.m} ${i.n} (${i.ml} ml) – ${fmt(r2(i.p * i.q))}`).join('\n')
+      return 'Hola Oudlantic, quiero hacer este pedido:\n' + items().map(i => `• ${i.q} × ${i.m} ${i.n}${i.ml ? ' (' + i.ml + ')' : ''} – ${fmt(r2(i.p * i.q))}`).join('\n')
         + `\nEntrega: ${t.e.nombre}${t.ship ? ' (' + fmt(t.ship) + ')' : ''}\nTotal: ${fmt(t.total)}`
         + (d.nombre ? `\n\nNombre: ${d.nombre}\nTeléfono: ${d.telefono || ''}` : '')
         + (needsAddr() && d.direccion ? `\nDirección: ${d.direccion}, ${d.cp || ''} ${d.localidad || ''} (${d.isla || ''})` : '')
@@ -215,7 +205,7 @@
           return actions.order.create({intent: 'CAPTURE', purchase_units: [{
             description: 'Pedido Oudlantic (prueba)',
             amount: {currency_code: 'EUR', value: t.total.toFixed(2), breakdown: {item_total: {currency_code: 'EUR', value: t.sub.toFixed(2)}, shipping: {currency_code: 'EUR', value: t.ship.toFixed(2)}}},
-            items: items().map(i => ({name: `${i.m} ${i.n} ${i.ml} ml`.slice(0, 120), quantity: String(i.q), unit_amount: {currency_code: 'EUR', value: i.p.toFixed(2)}}))
+            items: items().map(i => ({name: `${i.m} ${i.n} ${i.ml}`.trim().slice(0, 120), quantity: String(i.q), unit_amount: {currency_code: 'EUR', value: i.p.toFixed(2)}}))
           }], application_context: {shipping_preference: 'NO_SHIPPING', brand_name: 'Oudlantic'}});
         },
         onApprove: async (d, actions) => {
